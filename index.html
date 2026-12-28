@@ -80,7 +80,7 @@
       outline-offset: 4px;
     }
 
-    section {
+    article:last-child a {
       border-bottom: 1px solid;
     }
 
@@ -118,6 +118,38 @@
       font-size: 1.1em;
       color: #565651;
       text-wrap: balance;
+    }
+
+    @media screen and (prefers-reduced-motion: no-preference) {
+      .intro,
+      nav,
+      article {
+        animation: enter 680ms cubic-bezier(0.22, 0.8, 0.32, 1) 100ms backwards;
+      }
+
+      nav {
+        animation-delay: 340ms;
+      }
+
+      article {
+        animation-delay: 500ms;
+      }
+
+      article:nth-child(2) {
+        animation-delay: 640ms;
+      }
+
+      article:nth-child(3) {
+        animation-delay: 780ms;
+      }
+    }
+
+    @keyframes enter {
+      from {
+        visibility: hidden;
+        opacity: 0;
+        transform: translateY(-1rem);
+      }
     }
 
     @media (max-width: 48rem) {
