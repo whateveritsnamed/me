@@ -1,4 +1,4 @@
 # README
 
-This is my personal website. I make apps and games, but my real talent
-is trying three fonts and picking the one I started with.
+This is my personal website. I make apps and games. I’ve picked a font
+once and for all. Four times.
