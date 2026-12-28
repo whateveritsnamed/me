@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Max Reshetov builds mobile games and web apps. Explore Muar, Oddot, Don’t Drink Me! and Fence Defense.">
+  <meta name="description" content="Max Reshetov builds mobile games and web apps. Explore Muar, Oddot and Don’t Drink Me!">
   <title>Max Reshetov — Developer</title>
   <style>
     :root {
@@ -86,7 +86,7 @@
     article {
       display: grid;
       grid-template-columns: 56% 1fr;
-      align-items: center;
+      align-items: start;
       padding-block: 1.65em;
       border-top: 1px solid;
     }
@@ -109,6 +109,13 @@
     article p + p {
       margin-top: 0.55em;
       color: #565651;
+    }
+
+    @media (width > 48rem) {
+      h2,
+      article p:first-child {
+        text-box: trim-start cap alphabetic;
+      }
     }
 
     @media (max-width: 48rem) {
@@ -174,13 +181,6 @@
         <div>
           <p>An arcade game where you’re the bottle and everyone’s thirsty.</p>
           <p>Stay on the table as more hands reach for you. The same HTML5 game runs on iOS and Android, with Kotlin Multiplatform handling saves and haptics.</p>
-        </div>
-      </article>
-      <article>
-        <h2>Fence Defense</h2>
-        <div>
-          <p>A tower defense game where you build a maze to protect a beacon.</p>
-          <p>Three.js renders the isometric battlefield. Each time you place a tower, the game checks that enemies can still reach the beacon from every entrance.</p>
         </div>
       </article>
     </section>
