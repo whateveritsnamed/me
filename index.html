@@ -9,8 +9,6 @@
     :root {
       --paper: #f8f8f4;
       --ink: #1b1b19;
-      --title-width: 58%;
-      --action-width: 8%;
     }
 
     * {
@@ -32,9 +30,6 @@
     }
 
     header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
       padding-block: clamp(3rem, 4.6vw, 5.5rem) clamp(4rem, 5.6vw, 6.75rem);
     }
 
@@ -48,13 +43,6 @@
       line-height: 1.07;
       letter-spacing: -0.048em;
       text-wrap: balance;
-    }
-
-    .computer {
-      width: 16%;
-      flex: none;
-      margin-right: 2.5%;
-      fill: currentColor;
     }
 
     nav {
@@ -95,91 +83,36 @@
       border-bottom: 1px solid;
     }
 
-    details {
+    article {
+      display: grid;
+      grid-template-columns: 56% 1fr;
+      align-items: center;
+      padding-block: 1.65em;
       border-top: 1px solid;
     }
 
-    summary {
-      display: grid;
-      grid-template-columns: var(--title-width) auto var(--action-width);
-      align-items: center;
-      min-height: clamp(6.75rem, 8.8vw, 10.5rem);
-      padding-block: 1.1em;
-      list-style: none;
-      cursor: pointer;
-    }
-
-    summary::-webkit-details-marker {
-      display: none;
-    }
-
-    .title {
-      display: flex;
-      align-items: center;
-      gap: 0.22em;
+    h2 {
+      width: fit-content;
+      margin: 0;
       font: 700 min(3.6vw, 4.32rem)/1.12 Unbounded, Arial, sans-serif;
       text-transform: uppercase;
       letter-spacing: -0.027em;
       word-spacing: 0.06em;
-    }
-
-    .title::before {
-      content: "";
-      flex: none;
-      width: 0.35em;
-      height: 0.35em;
-      border-radius: 50%;
-      background: currentColor;
-    }
-
-    .title span {
       transform: scaleX(1.18);
       transform-origin: left;
     }
 
-    summary:focus-visible {
-      outline: none;
-    }
-
-    summary:focus-visible .title span {
-      text-decoration: underline 2px;
-      text-underline-offset: 0.16em;
-    }
-
-    .description {
+    article p {
       text-wrap: balance;
     }
 
-    summary::after {
-      content: "";
-      justify-self: end;
-      width: 1.35em;
-      height: 1.35em;
-      background:
-        linear-gradient(currentColor 0 0) center / 100% 2px no-repeat,
-        linear-gradient(currentColor 0 0) center / 2px 100% no-repeat;
-    }
-
-    details[open] summary::after {
-      transform: rotate(45deg);
-    }
-
-    @media (prefers-reduced-motion: no-preference) {
-      summary::after {
-        transition: transform 160ms ease;
-      }
-    }
-
-    details p {
-      margin-inline: var(--title-width) var(--action-width);
-      margin-top: -0.6em;
-      padding-bottom: 2em;
+    article p + p {
+      margin-top: 0.55em;
       color: #565651;
     }
 
     @media (max-width: 48rem) {
       header {
-        position: relative;
         padding-block: 2.5rem 3rem;
       }
 
@@ -188,42 +121,14 @@
         line-height: 1.12;
       }
 
-      .computer {
-        position: absolute;
-        right: 0;
-        bottom: 1.8rem;
-        width: min(22vw, 6rem);
-        margin: 0;
-      }
-
-      nav {
-        margin-top: 2.7rem;
-      }
-
-      summary {
-        grid-template-columns: 1fr 2rem;
-        row-gap: 0.65rem;
+      article {
+        grid-template-columns: 1fr;
+        row-gap: 0.9rem;
         padding-block: 1.5rem;
       }
 
-      .title {
-        font-size: min(6vw, calc(7.5vw - 0.375rem));
-      }
-
-      .description {
-        grid-row: 2;
-        max-width: 36ch;
-      }
-
-      summary::after {
-        width: 1.15rem;
-        height: 1.15rem;
-      }
-
-      details p {
-        margin: -0.8rem 2rem 0 0;
-        max-width: 40ch;
-        padding-bottom: 1.5rem;
+      h2 {
+        font-size: 6.5vw;
       }
     }
 
@@ -238,58 +143,46 @@
 <body>
   <main>
     <header>
-      <div>
-        <p class="intro"><strong>Max Reshetov</strong> is a developer who builds mobile games and web apps.</p>
-        <nav aria-label="Contact">
-          <a href="mailto:whateveritsnamed@yandex.ru">Email
-            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 14 14 2M3 2h11v11"/></svg>
-          </a>
-          <a href="https://github.com/whateveritsnamed">GitHub
-            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 14 14 2M3 2h11v11"/></svg>
-          </a>
-        </nav>
-      </div>
-      <svg class="computer" viewBox="0 0 90 68" aria-hidden="true" shape-rendering="crispEdges">
-        <path d="M5 22h2v4h2v2h4v2H9v2H7v4H5v-4H3v-2H0v-2h3v-2h2zM13 3h2v3h3v2h-3v3h-2V8h-3V6h3zM81 12h2v4h2v2h4v2h-4v2h-2v4h-2v-4h-2v-2h-4v-2h4v-2h2z"/>
-        <path d="M19 11h3V9h3V7h3V5h3V3h36v2h3v2h2v40h-3v2h-2v5h-3v2h-3v2h-3v2H21v-5h-3v-2h-2V13h3z"/>
-        <path fill="var(--paper)" d="M21 13h33v2h2v36h-2v2H20v-2h-2V15h3zM26 11V9h3V7h3V5h33v2h-3v2h-3v2zM23 55h32v2H23zM60 18h2v12h-2zM64 16h2v12h-2zM68 14h2v12h-2z"/>
-        <path d="M24 17h26v2h2v19h-2v2H24v-2h-2V19h2zM39 45h13v2H39zM22 44h4v4h-4z"/>
-        <path fill="var(--paper)" d="M30 22h3v6h-3zM41 22h3v6h-3zM29 30h2v2h3v2h6v-2h3v-2h2v3h-2v2h-3v1h-6v-1h-3v-2h-2z"/>
-        <path d="M72 40h8v2h4v2h2v2h2v6h-2v2h-3v2h-6v-2h5v-2h3v-5h-2v-2h-3v-2h-8zM73 56h6v2h3v5h-2v2H65v-2h-2v-3h2v-2h3v-2z"/>
-        <path fill="var(--paper)" d="M70 58h6v2h2v2H66v-2h4z"/>
-        <path d="M12 59h47v2H12zM3 59h6v2H3zM25 63h19v1H25zM48 63h6v1h-6z"/>
-      </svg>
+      <p class="intro"><strong>Max Reshetov</strong> is a developer who builds mobile games and web apps.</p>
+      <nav aria-label="Contact">
+        <a href="mailto:whateveritsnamed@yandex.ru">Email
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 14 14 2M3 2h11v11"/></svg>
+        </a>
+        <a href="https://github.com/whateveritsnamed">GitHub
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 14 14 2M3 2h11v11"/></svg>
+        </a>
+      </nav>
     </header>
 
     <section aria-label="Projects">
-      <details>
-        <summary>
-          <span class="title"><span>Muar</span></span>
-          <span class="description">A browser app that composes music to match your mood.</span>
-        </summary>
-        <p>Choose a mood and blend genres. The Web Audio engine composes eight bars at a time, and the colors on screen pulse with the beat.</p>
-      </details>
-      <details>
-        <summary>
-          <span class="title"><span>Oddot</span></span>
-          <span class="description">A puzzle game about connecting matching dots without crossing paths.</span>
-        </summary>
-        <p>Every square has to be filled. A shared Kotlin engine generates new boards on the device, so all five modes work offline on iOS and Android.</p>
-      </details>
-      <details>
-        <summary>
-          <span class="title"><span>Don’t Drink Me!</span></span>
-          <span class="description">An arcade game where you’re the bottle and everyone’s thirsty.</span>
-        </summary>
-        <p>Stay on the table as more hands reach for you. The same HTML5 game runs on iOS and Android, with Kotlin Multiplatform handling saves and haptics.</p>
-      </details>
-      <details>
-        <summary>
-          <span class="title"><span>Fence Defense</span></span>
-          <span class="description">A tower defense game where you build a maze to protect a beacon.</span>
-        </summary>
-        <p>Three.js renders the isometric battlefield. Each time you place a tower, the game checks that enemies can still reach the beacon from every entrance.</p>
-      </details>
+      <article>
+        <h2>Muar</h2>
+        <div>
+          <p>A browser app that composes music to match your mood.</p>
+          <p>Choose a mood and blend genres. The Web Audio engine composes eight bars at a time, and the colors on screen pulse with the beat.</p>
+        </div>
+      </article>
+      <article>
+        <h2>Oddot</h2>
+        <div>
+          <p>A puzzle game about connecting matching dots without crossing paths.</p>
+          <p>Every square has to be filled. A shared Kotlin engine generates new boards on the device, so all five modes work offline on iOS and Android.</p>
+        </div>
+      </article>
+      <article>
+        <h2>Don’t Drink Me!</h2>
+        <div>
+          <p>An arcade game where you’re the bottle and everyone’s thirsty.</p>
+          <p>Stay on the table as more hands reach for you. The same HTML5 game runs on iOS and Android, with Kotlin Multiplatform handling saves and haptics.</p>
+        </div>
+      </article>
+      <article>
+        <h2>Fence Defense</h2>
+        <div>
+          <p>A tower defense game where you build a maze to protect a beacon.</p>
+          <p>Three.js renders the isometric battlefield. Each time you place a tower, the game checks that enemies can still reach the beacon from every entrance.</p>
+        </div>
+      </article>
     </section>
   </main>
   <!--
