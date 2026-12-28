@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Max Reshetov makes apps, websites, games and whatnot. Explore Muar, Oddot and Don’t Drink Me!">
+  <meta name="description" content="Max Reshetov makes apps, websites, games and whatnot. Explore Muar, Oddot, Don’t Drink Me! and Fence Defense.">
   <title>Max Reshetov — Developer</title>
   <style>
     :root {
@@ -84,12 +84,12 @@
       border-bottom: 1px solid;
     }
 
-    article a {
+    article > :is(a, div) {
       display: grid;
       grid-template-columns: 53% 1fr 7%;
       align-items: start;
       padding-block: 1.65em;
-      border-top: 1px solid;
+      border-top: 1px solid var(--ink);
     }
 
     h2 {
@@ -110,14 +110,17 @@
       stroke-width: 1.4;
     }
 
-    article a:not([href]) svg {
-      opacity: 0.35;
+    article > div {
+      color: #70706a;
     }
 
     article p {
       font-size: 1.1em;
-      color: #565651;
       text-wrap: balance;
+    }
+
+    article a p {
+      color: #565651;
     }
 
     @media (width > 48rem) {
@@ -137,7 +140,7 @@
         line-height: 1.12;
       }
 
-      article a {
+      article > :is(a, div) {
         grid-template-columns: 1fr auto;
         row-gap: 0.9rem;
         padding-block: 1.5rem;
@@ -205,6 +208,13 @@
           <p>An arcade game where you’re the bottle. Dodge thirsty guests without sliding off the table.</p>
           <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 14 14 2M3 2h11v11"/></svg>
         </a>
+      </article>
+      <article>
+        <div>
+          <h2 id="fence-defense">Fence Defense</h2>
+          <p>A tower defense game where you build a maze to make enemies take the long way to the beacon.</p>
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 14 14 2M3 2h11v11"/></svg>
+        </div>
       </article>
     </section>
   </main>
