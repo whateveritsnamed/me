@@ -57,11 +57,6 @@
       letter-spacing: -0.02em;
     }
 
-    nav a,
-    article p:first-child {
-      font-weight: 400;
-    }
-
     nav {
       display: flex;
       gap: 1.6em;
@@ -75,6 +70,7 @@
 
     nav a {
       padding-block: 0.25em;
+      font-weight: 400;
       text-decoration: underline;
       text-underline-offset: 0.22em;
     }
@@ -120,17 +116,13 @@
 
     article p {
       font-size: 1.1em;
-      text-wrap: balance;
-    }
-
-    article p + p {
-      margin-top: 0.55em;
       color: #565651;
+      text-wrap: balance;
     }
 
     @media (width > 48rem) {
       h2,
-      article p:first-child {
+      article p {
         text-box: trim-start cap alphabetic;
       }
     }
@@ -162,7 +154,7 @@
         height: 1.25em;
       }
 
-      article a > div {
+      article p {
         grid-column: 1 / -1;
       }
     }
@@ -196,30 +188,21 @@
       <article>
         <a href="https://whateveritsnamed.ru/muar" aria-labelledby="muar">
           <h2 id="muar">Muar</h2>
-          <div>
-            <p>A browser app that composes music to match your mood.</p>
-            <p>Choose a mood and blend genres. The Web Audio engine composes eight bars at a time, and the colors on screen pulse with the beat.</p>
-          </div>
+          <p>A browser app that composes music as you listen. Pick a mood and blend genres to shape the sound.</p>
           <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 14 14 2M3 2h11v11"/></svg>
         </a>
       </article>
       <article>
         <a href="https://whateveritsnamed.ru/oddot" aria-labelledby="oddot">
           <h2 id="oddot">Oddot</h2>
-          <div>
-            <p>A puzzle game about connecting matching dots without crossing paths.</p>
-            <p>Every square has to be filled. A shared Kotlin engine generates new boards on the device, so all five modes work offline on iOS and Android.</p>
-          </div>
+          <p>A puzzle game where you connect matching dots to fill the board without crossing any lines.</p>
           <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 14 14 2M3 2h11v11"/></svg>
         </a>
       </article>
       <article>
         <a href="https://whateveritsnamed.ru/dont-drink-me" aria-labelledby="dont-drink-me">
           <h2 id="dont-drink-me">Don’t Drink Me!</h2>
-          <div>
-            <p>An arcade game where you’re the bottle and everyone’s thirsty.</p>
-            <p>Stay on the table as more hands reach for you. The same HTML5 game runs on iOS and Android, with Kotlin Multiplatform handling saves and haptics.</p>
-          </div>
+          <p>An arcade game where you’re the bottle. Dodge thirsty guests without sliding off the table.</p>
           <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 14 14 2M3 2h11v11"/></svg>
         </a>
       </article>
