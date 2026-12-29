@@ -37,6 +37,7 @@ test("a clean build packages only site files at their published paths", t => {
     if (name.endsWith(".html")) {
       assert.match(file.toString(), /data:font\/woff2;base64,/);
       assert.match(file.toString(), /SIL OPEN FONT LICENSE/);
+      assert.match(file.toString(), /^\s*a\s*\{[^}]*-webkit-tap-highlight-color:\s*transparent;/m, name);
       assert.doesNotMatch(file.toString(), /{{\w+}}/);
     }
   }
