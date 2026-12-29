@@ -1,0 +1,139 @@
+{
+  "meta": "How Don't drink me! handles saved games, analytics, ads and privacy requests on iOS and Android.",
+  "en": {
+    "intro": "Maxim Reshetov and Alexey Gorbatov are the developers of Don't drink me! This policy explains how data is collected, used, and stored when you play on iOS or Android and when you contact the developers by email.",
+    "sections": [
+      {
+        "title": "Game saves",
+        "columns": [
+          [
+            "The game stores your progress and preferences on your device so you can resume playing. Your save includes coins, upgrades, unlocked looks, achievements, and personal records. You can play without creating an account or providing your name or email address."
+          ],
+          [
+            "On iOS, the game syncs progress through Apple’s iCloud when available. On Android, the system can back up your save and language preference when backup is enabled or transfer them to a new device."
+          ]
+        ]
+      },
+      {
+        "title": "Analytics",
+        "columns": [
+          [
+            "The game uses Yandex AppMetrica to help the developers understand how people play and diagnose technical problems. It reports events such as app launches, screens viewed, tutorial steps, run results, purchases with game coins, achievements, and interactions with rewarded ads."
+          ],
+          [
+            "AppMetrica may also collect installation and session data, device and app details, technical identifiers, IP addresses, and crash reports. The game sends no custom player ID to AppMetrica. Device location tracking is disabled in AppMetrica, but the service can estimate your country from your IP address."
+          ]
+        ]
+      },
+      {
+        "title": "Rewarded ads",
+        "columns": [
+          [
+            "You can choose to watch an ad for game coins or a second chance. The game requests an ad from Yandex Mobile Ads at startup and loads the next one after an ad closes. Yandex may receive technical device and app data during loading even if you never watch an ad. Yandex uses this data to deliver and personalize ads and measure their performance."
+          ],
+          [
+            "Both AppMetrica and Yandex Mobile Ads may access your advertising identifier. On iOS, the game requests tracking permission through Apple’s App Tracking Transparency prompt. The iOS advertising identifier (IDFA) is available only if you allow tracking. You can change your choice in <a href=\"https://support.apple.com/en-us/102420\">iOS tracking settings</a>. On Android, access depends on your device settings. Where supported, you can <a href=\"https://support.google.com/googleplay/android-developer/answer/6048248?hl=en\">reset or delete your advertising identifier</a>."
+          ]
+        ]
+      },
+      {
+        "title": "Data retention and security",
+        "columns": [
+          [
+            "Your local save stays on your device until you delete the app or clear its data on Android. Copies may remain in iCloud or Android backups. Progress may return after you reinstall the game or switch devices. You can manage sync and backup options in your device settings."
+          ],
+          [
+            "AppMetrica and Yandex Mobile Ads encrypt data in transit. Deleting the game does not erase data already sent to Yandex. Yandex handles and retains this data under the <a href=\"https://yandex.com/legal/metrica_termsofuse/en/\">AppMetrica terms</a> and the <a href=\"https://yandex.com/legal/confidential/en/\">Yandex Privacy Policy</a>."
+          ]
+        ]
+      },
+      {
+        "title": "Contact and data requests",
+        "columns": [
+          [
+            "The developers use your email address and the contents of your message to respond to your request. They keep correspondence while handling your request and afterward only as long as required by law."
+          ],
+          [
+            "For questions about privacy, data processing, or deletion of personal data, <a href=\"mailto:whateveritsnamed@yandex.ru?subject=Don%27t%20drink%20me%21\">email&nbsp;us</a>."
+          ]
+        ]
+      },
+      {
+        "title": "Changes to this policy",
+        "columns": [
+          [
+            "The current version of this policy is available on this page."
+          ]
+        ]
+      }
+    ]
+  },
+  "ru": {
+    "intro": "Разработчики игры Don't drink me! — Максим Решетов и Алексей Горбатов. Эта политика описывает порядок сбора, использования и хранения данных во время игры на iOS и Android, а также при обращении к разработчикам по электронной почте.",
+    "sections": [
+      {
+        "title": "Игровые сохранения",
+        "columns": [
+          [
+            "Игра хранит прогресс и настройки на вашем устройстве, чтобы вы могли продолжить игру. В сохранение входят монеты, улучшения, открытые облики, достижения и личные рекорды. Играть можно без создания игрового аккаунта и без указания имени или электронной почты."
+          ],
+          [
+            "На iOS игра синхронизирует прогресс через iCloud от Apple, когда сервис доступен. На Android система может создавать резервные копии сохранения и выбранного языка, если резервное копирование включено, или переносить эти данные на новое устройство."
+          ]
+        ]
+      },
+      {
+        "title": "Аналитика",
+        "columns": [
+          [
+            "Игра использует AppMetrica от Яндекса. Сервис помогает разработчикам понять, как люди играют, и выявить технические проблемы. Игра передаёт в AppMetrica сведения о запусках, просмотренных экранах, шагах обучения, результатах забегов, покупках за игровые монеты, достижениях и взаимодействии с рекламой за награду."
+          ],
+          [
+            "AppMetrica также может собирать сведения об установке и сеансах, устройстве и приложении, технические идентификаторы, IP-адреса и отчёты о сбоях. Игра не передаёт в AppMetrica собственный идентификатор игрока. Сбор геолокации устройства в AppMetrica отключён, но сервис может приблизительно определить страну по IP-адресу."
+          ]
+        ]
+      },
+      {
+        "title": "Реклама за награду",
+        "columns": [
+          [
+            "По желанию вы можете посмотреть рекламу за игровые монеты или второй шанс. При запуске игра запрашивает объявление у Yandex Mobile Ads, а после закрытия рекламы загружает следующее. Во время загрузки Яндекс может получать технические сведения об устройстве и приложении, даже если вы не смотрите рекламу. Яндекс использует эти данные для показа и персонализации рекламы, а также для оценки её эффективности."
+          ],
+          [
+            "AppMetrica и Yandex Mobile Ads могут получать рекламный идентификатор устройства. На iOS игра запрашивает разрешение на отслеживание через системный диалог App Tracking Transparency. Рекламный идентификатор iOS (IDFA) доступен только при разрешённом отслеживании. Выбор можно изменить в <a href=\"https://support.apple.com/ru-ru/102420\">настройках отслеживания iOS</a>. На Android доступ зависит от настроек устройства. Если устройство это поддерживает, вы можете <a href=\"https://support.google.com/googleplay/android-developer/answer/6048248?hl=ru\">сбросить или удалить рекламный идентификатор</a>."
+          ]
+        ]
+      },
+      {
+        "title": "Хранение и защита данных",
+        "columns": [
+          [
+            "Локальное сохранение остаётся на устройстве, пока вы не удалите игру или не очистите её данные в настройках Android. Копии данных могут остаться в iCloud и резервных копиях Android. После переустановки игры или смены устройства прогресс может восстановиться. Управлять синхронизацией и резервным копированием можно в настройках устройства."
+          ],
+          [
+            "AppMetrica и Yandex Mobile Ads шифруют данные при передаче. После удаления игры у Яндекса могут остаться ранее полученные данные. Яндекс обрабатывает и хранит их в соответствии с <a href=\"https://yandex.ru/legal/metrica_termsofuse/ru/\">условиями использования AppMetrica</a> и <a href=\"https://yandex.ru/legal/confidential/ru/\">политикой конфиденциальности Яндекса</a>."
+          ]
+        ]
+      },
+      {
+        "title": "Контакты и запросы о данных",
+        "columns": [
+          [
+            "Разработчики используют ваш адрес электронной почты и содержание письма, чтобы ответить на обращение. Переписка хранится до завершения работы с обращением, а затем только в течение срока, предусмотренного законом."
+          ],
+          [
+            "По вопросам конфиденциальности, обработки и удаления персональных данных <a href=\"mailto:whateveritsnamed@yandex.ru?subject=Don%27t%20drink%20me%21\">напишите&nbsp;нам</a>."
+          ]
+        ]
+      },
+      {
+        "title": "Изменения политики",
+        "columns": [
+          [
+            "Актуальная версия политики публикуется на этой странице."
+          ]
+        ]
+      }
+    ]
+  }
+}

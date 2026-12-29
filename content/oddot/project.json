@@ -1,0 +1,22 @@
+{
+  "name": "Oddot",
+  "type": "game",
+  "summary": "A puzzle game where you connect matching dots to fill the board without crossing any lines.",
+  "meta": "Connect matching dots and fill every square in Oddot, an offline puzzle game for iOS and Android with five game modes.",
+  "en": {
+    "title": "Connect dots in a new way",
+    "description": [
+      "How hard can it be? Connect dots of the same color, make sure the lines don’t cross, and fill the entire board. All done? What about that dot over there?",
+      "Oddot has five ways to make your life a little harder. We’ll limit your moves, give you five seconds per pair, spin the board, hide the dots, or reveal them a few at a time. Pick your favorites. Or turn them all on. Feeling brave, are we?",
+      "Earn points, unlock achievements, level up, and come back every day. The boards are endless, so you’ll never quite finish the game. But there’s always time for one more. The very last one. Just like the previous seven."
+    ]
+  },
+  "ru": {
+    "title": "Соединяйте точки по-новому",
+    "description": [
+      "Ну что тут сложного? Соединяешь точки одинакового цвета, проводишь линии так, чтобы они не пересекались, и заполняешь всё поле. Готово? А вон та точка?",
+      "В Oddot есть пять способов немного усложнить тебе жизнь. Ограничим количество ходов, дадим пять секунд на пару, повернём поле, спрячем точки или будем выдавать их порциями. Можешь сам выбрать, что тебе больше нравится. Или включить всё. Смелый какой.",
+      "Зарабатывай очки, открывай достижения, повышай уровень и возвращайся каждый день. Поля генерируются бесконечно, так что пройти игру до конца не получится. Зато у тебя всегда будет возможность сыграть ещё одну. Точно последнюю. Как и предыдущие семь."
+    ]
+  }
+}

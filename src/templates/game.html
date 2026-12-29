@@ -1,0 +1,20 @@
+<header>
+  {{header}}
+  <h1 id="title" lang="en"{{compact}}>{{name}}</h1>
+</header>
+
+<section class="description" aria-labelledby="title">
+  <div lang="en" data-lang="en">
+    {{en}}
+  </div>
+  <div lang="ru" data-lang="ru" hidden>
+    {{ru}}
+  </div>
+  <a class="policy-link" href="privacy/" data-other-page>
+    <h2>
+      <span lang="en" data-lang="en">{{privacy}}</span>
+      <span lang="ru" data-lang="ru" hidden>{{ruPrivacy}}</span>
+    </h2>
+    {{arrow}}
+  </a>
+</section>
