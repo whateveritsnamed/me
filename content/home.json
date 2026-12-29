@@ -1,0 +1,26 @@
+{
+  "name": "Max Reshetov",
+  "intro": "makes apps, websites, games and whatnot for his own amusement and, with any luck, yours.",
+  "title": "Max Reshetov — Developer",
+  "meta": "Max Reshetov makes apps, websites, games and whatnot. Explore muar, Oddot and Don't drink me!",
+  "url": "https://whateveritsnamed.ru/",
+  "contacts": [
+    {
+      "name": "Email",
+      "url": "mailto:whateveritsnamed@yandex.ru"
+    },
+    {
+      "name": "GitHub",
+      "url": "https://github.com/whateveritsnamed"
+    },
+    {
+      "name": "RuStore",
+      "url": "https://www.rustore.ru/catalog/developer/8urljf"
+    }
+  ],
+  "projects": [
+    "muar",
+    "oddot",
+    "dont-drink-me"
+  ]
+}

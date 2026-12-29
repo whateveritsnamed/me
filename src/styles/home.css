@@ -1,0 +1,153 @@
+main {
+  max-width: 120rem;
+  margin: auto;
+  padding: 0 clamp(1.25rem, 4vw, 4.8rem) 4vw;
+}
+
+header {
+  padding-block: clamp(3rem, 4.6vw, 5.5rem) clamp(4rem, 5.6vw, 6.75rem);
+}
+
+p {
+  margin: 0;
+}
+
+.intro {
+  /* Keep WebKit's selection highlight within the paragraph. */
+  position: relative;
+  max-width: 17.5em;
+  font-size: min(4.2vw, 5rem);
+  line-height: 1.07;
+  letter-spacing: -0.048em;
+  text-wrap: balance;
+}
+
+.intro span {
+  -webkit-font-smoothing: antialiased;
+}
+
+.intro strong,
+h2 {
+  font-family: "Merriweather", Georgia, serif;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+nav {
+  display: flex;
+  gap: 1.6em;
+  margin-top: 1.5em;
+}
+
+a {
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+nav a {
+  padding-block: 0.25em;
+  font-weight: 400;
+  text-decoration: underline;
+  text-underline-offset: 0.22em;
+}
+
+article:last-child a {
+  border-bottom: 1px solid;
+}
+
+article a {
+  display: grid;
+  grid-template-columns: 53% 1fr 7%;
+  align-items: center;
+  padding-block: 1.65em;
+  border-top: 1px solid;
+}
+
+h2 {
+  width: fit-content;
+  margin: 0;
+  font-size: min(3.2vw, 3.84rem);
+  line-height: 1.12;
+}
+
+article svg {
+  justify-self: end;
+  width: 1.5em;
+  height: 1.5em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.4;
+}
+
+article a:not([href]) svg {
+  opacity: 0.35;
+}
+
+article p {
+  font-size: 1.1em;
+  color: var(--muted);
+  text-wrap: balance;
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  .intro,
+  nav,
+  article {
+    animation: enter 680ms cubic-bezier(0.22, 0.8, 0.32, 1) 100ms backwards;
+  }
+
+  nav {
+    animation-delay: 340ms;
+  }
+
+  article {
+    animation-delay: 500ms;
+  }
+
+  article:nth-child(2) {
+    animation-delay: 640ms;
+  }
+
+  article:nth-child(3) {
+    animation-delay: 780ms;
+  }
+}
+
+@keyframes enter {
+  from {
+    visibility: hidden;
+    opacity: 0;
+    transform: translateY(-1rem);
+  }
+}
+
+@media (max-width: 48rem) {
+  header {
+    padding-block: 2.5rem 3rem;
+  }
+
+  .intro {
+    font-size: clamp(1.85rem, 7.6vw, 3rem);
+    line-height: 1.12;
+  }
+
+  article a {
+    grid-template-columns: 1fr auto;
+    row-gap: 0.9rem;
+    padding-block: 1.5rem;
+  }
+
+  h2 {
+    font-size: 5.8vw;
+  }
+
+  article svg {
+    grid-area: 1 / 2;
+    width: 1.25em;
+    height: 1.25em;
+  }
+
+  article p {
+    grid-column: 1 / -1;
+  }
+}

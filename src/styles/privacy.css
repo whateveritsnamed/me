@@ -1,0 +1,63 @@
+h1 {
+  text-wrap: balance;
+}
+
+h1:lang(ru) {
+  font-size: min(7.5vw, clamp(2.5rem, 4.2vw, 5rem));
+}
+
+p, h2 {
+  margin: 0;
+}
+
+p {
+  color: var(--muted);
+  font-size: 1.25em;
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+.intro {
+  margin-block: var(--inset) 1.65em;
+  max-width: 56ch;
+  line-height: 1.45;
+}
+
+section {
+  display: grid;
+  gap: 0.9rem;
+  border-top: 1px solid;
+  padding-block: 1.5rem;
+}
+
+h2 {
+  font: 700 clamp(1.25rem, 5.8vw, 2rem)/1.12 Merriweather, Georgia, serif;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+p + p {
+  margin-top: 1em;
+}
+
+p a {
+  color: var(--ink);
+}
+
+footer {
+  padding-top: 1.5em;
+  border-top: 1px solid;
+}
+
+@media (orientation: landscape) and (min-width: 60rem) {
+  section {
+    align-items: start;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: 4%;
+    padding-block: 1.65em;
+  }
+
+  h2 {
+    font-size: min(2.6vw, 3.12rem);
+  }
+}

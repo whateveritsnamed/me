@@ -1,0 +1,23 @@
+{
+  "name": "Don't drink me!",
+  "type": "game",
+  "summary": "An arcade game where you’re the bottle. Dodge thirsty guests without sliding off the table.",
+  "meta": "Dodge thirsty guests, escape their grip and keep your bottle on the table in Don't drink me!, an arcade game for iOS and Android.",
+  "compactTitle": true,
+  "en": {
+    "title": "Last bottle standing",
+    "description": [
+      "In Don't drink me!, you’re the bottle. Everyone at the table is reaching for you. Funny how nobody asked what you wanted. Slide across the table and dodge the guests. If someone grabs you, break free before they take a sip.",
+      "The longer you last, the more guests show up and the faster they reach. A gust can push you toward the edge, the table can jolt under you, and the cat can hop up and bump you right off. As far as the cat’s concerned, you were in the way.",
+      "Collect coins, give your bottle a new look, and buy upgrades. Slippery sides help you escape a grab, and thicker glass gives you a shot at surviving a fall. Unlock achievements and beat your own records. There’s even a record for how many guests you offend. Finally, a game that rewards you for ruining the party."
+    ]
+  },
+  "ru": {
+    "title": "Последняя на столе",
+    "description": [
+      "В Don't drink me! ты играешь за бутылку. Гости за столом уже тянутся к тебе. Спросить, чего хочешь ты, никому в голову не пришло. Скользи по столу и уворачивайся от гостей. Если тебя схватили, вырывайся, пока не отпили.",
+      "Чем дольше держишься, тем больше гостей и тем быстрее они хватают. Порыв ветра толкает тебя к краю, стол ходит ходуном, а кот запрыгивает на столешницу и может тебя столкнуть. Кот, разумеется, считает, что это ты у него под ногами.",
+      "Собирай монеты, меняй облик бутылки и покупай улучшения. Скользкие бока помогут вырваться, а толстое стекло даст шанс пережить падение. Открывай достижения и бей свои рекорды. Обиженные гости тоже идут в зачёт. Наконец-то за испорченное застолье дают очки."
+    ]
+  }
+}

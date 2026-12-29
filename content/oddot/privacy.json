@@ -1,0 +1,143 @@
+{
+  "meta": "How Oddot handles saved games, analytics, ads and privacy requests on iOS and Android.",
+  "en": {
+    "intro": "Maxim Reshetov and Valentina Polyakova are the developers of Oddot. This policy explains how we collect, use and store data when you play on iOS or Android and when you contact us by email.",
+    "sections": [
+      {
+        "title": "Game saves",
+        "columns": [
+          [
+            "You can play without creating an account or giving us your name or email address. Oddot generates puzzles on your device. It saves your points, solved board count, daily streak, achievements, tutorial progress and settings locally so you can keep your progress between sessions."
+          ],
+          [
+            "On iOS, Oddot syncs progress through Apple’s iCloud when available. On Android, the system can include your save in a backup if you enable backups, or transfer it to a new device."
+          ]
+        ]
+      },
+      {
+        "title": "Analytics",
+        "columns": [
+          [
+            "We use Yandex AppMetrica to understand how people play and to diagnose problems. When analytics is enabled, Oddot reports tutorial progress, board generation time, game mode, size, difficulty and number of pairs. We record when a board starts, its order in the game, active play time and whether you solved, lost or skipped it. We also record whether you tried drawing, the number of connections, moves, mistakes and hints, and how you skipped a board. We do not send your drawn paths or touch coordinates to AppMetrica.",
+            "We report when you open board settings, which modes, sizes and difficulties you select or remove, when you view your profile or achievement cards, and when you reach a new rank or unlock an achievement. These events can include your rank, points, solved board count, total play time and achievement progress."
+          ],
+          [
+            "To understand how ads affect play, we record ad requests, availability, displays and outcomes, the type of reward requested, ad order and spacing, and the type and timing of your first gameplay action after an ad. We use temporary identifiers to link events for a single board or ad attempt. We infer patterns from these actions without asking you to give a reason for skipping.",
+            "<a href=\"https://appmetrica.yandex.com/docs/en/new-users/data-security\">AppMetrica</a> may collect installation and session data, app and device details, technical identifiers, IP addresses and crash reports. We disable device location tracking in AppMetrica. The service can still estimate your location from your IP address. Oddot does not assign a player ID for analytics."
+          ]
+        ]
+      },
+      {
+        "title": "Advertising",
+        "columns": [
+          [
+            "You can watch an ad for a hint or five extra seconds in Race. Oddot can also show a full-screen ad between boards after a short notice. Oddot starts loading ads at launch, so Yandex Mobile Ads may receive technical data about the app and device even if you never watch an ad. Yandex may use this data and your advertising identifier, when available, to deliver ads, personalize them where permitted and measure their performance. See Yandex’s data disclosures for <a href=\"https://ads.yandex.com/helpcenter/en/dev/ios/app-privacy-apple\">iOS</a> and <a href=\"https://ads.yandex.com/helpcenter/en/dev/android/app-privacy-android\">Android</a>."
+          ],
+          [
+            "AppMetrica and Yandex Mobile Ads may access your advertising identifier subject to device permissions. On iOS, Oddot asks for tracking permission when regular play begins. The iOS advertising identifier (IDFA) is available only if you allow tracking. You can change your choice in <a href=\"https://support.apple.com/en-us/102420\">iOS settings</a>. On devices with Google Play services, you can <a href=\"https://support.google.com/googleplay/android-developer/answer/6048248?hl=en\">reset or delete the Android advertising ID</a>."
+          ]
+        ]
+      },
+      {
+        "title": "Data retention and deletion",
+        "columns": [
+          [
+            "To remove your local save, delete the app or clear its data on Android. Copies may remain in iCloud or Android backups and restore your progress after a reinstall. You can manage cloud storage and backups in your device settings."
+          ],
+          [
+            "Deleting Oddot does not erase data already sent to Yandex. The <a href=\"https://yandex.com/legal/metrica_termsofuse/en/\">AppMetrica terms</a> and the <a href=\"https://yandex.com/legal/confidential/en/\">Yandex Privacy Policy</a> explain how Yandex processes and retains data."
+          ]
+        ]
+      },
+      {
+        "title": "Contact and data requests",
+        "columns": [
+          [
+            "We use your email address and the contents of your message to handle your request and reply to you."
+          ],
+          [
+            "For privacy questions or requests to access, correct or delete your data, <a href=\"mailto:whateveritsnamed@yandex.ru?subject=Oddot\">email&nbsp;us</a>."
+          ]
+        ]
+      },
+      {
+        "title": "Changes to this policy",
+        "columns": [
+          [
+            "The current version of this policy is available on this page."
+          ]
+        ]
+      }
+    ]
+  },
+  "ru": {
+    "intro": "Разработчики игры Oddot — Максим Решетов и Валентина Полякова. Эта политика объясняет, как мы собираем, используем и храним данные, когда вы играете на iOS или Android и когда вы пишете нам по электронной почте.",
+    "sections": [
+      {
+        "title": "Игровые сохранения",
+        "columns": [
+          [
+            "Чтобы играть, не нужно создавать аккаунт, указывать имя или электронную почту. Oddot создаёт поля на вашем устройстве. Чтобы вы могли продолжить игру после перезапуска, Oddot сохраняет на устройстве очки, количество решённых полей, серию дней, достижения, ход обучения и настройки."
+          ],
+          [
+            "На iOS Oddot синхронизирует прогресс через iCloud от Apple, когда сервис доступен. На Android система может перенести сохранение на новое устройство или добавить его в резервную копию, если эта функция включена."
+          ]
+        ]
+      },
+      {
+        "title": "Аналитика",
+        "columns": [
+          [
+            "Мы используем AppMetrica от Яндекса, чтобы понять, как люди играют, и находить технические неполадки. Когда аналитика включена, Oddot передаёт сведения о прохождении обучения, времени создания поля, режиме игры, размере, сложности и количестве пар. Мы отмечаем начало игры на поле, его порядковый номер, время активной игры и результат — победу, проигрыш или пропуск. Также мы учитываем, пробовали ли вы провести линию, сколько было соединений, ходов, ошибок и подсказок и как вы пропустили поле. Мы не передаём в AppMetrica траектории линий и координаты касаний.",
+            "Мы отмечаем открытие настроек поля, выбор и отключение режимов, размеров и уровней сложности, просмотры профиля и карточек достижений, получение новых рангов и достижений. Эти события могут содержать сведения о вашем ранге, очках, количестве решённых полей, общем времени игры и прогрессе в достижениях."
+          ],
+          [
+            "Чтобы оценить влияние рекламы на игру, мы учитываем запросы рекламы, её доступность, показы и их результаты, вид запрошенной награды, порядок и интервалы между показами, а также вид и время первого игрового действия после рекламы. Временные идентификаторы помогают связать события одного поля или одной попытки показа рекламы. Мы анализируем закономерности в действиях игроков и не просим объяснять причину пропуска поля.",
+            "<a href=\"https://appmetrica.yandex.ru/docs/ru/new-users/data-security\">AppMetrica</a> может собирать сведения об установке и сеансах игры, приложении и устройстве, технические идентификаторы, IP-адреса и отчёты о сбоях. Мы отключили сбор геоданных устройства в AppMetrica. Сервис по-прежнему может приблизительно определить ваше местоположение по IP-адресу. Oddot не присваивает игрокам собственные идентификаторы для аналитики."
+          ]
+        ]
+      },
+      {
+        "title": "Реклама",
+        "columns": [
+          [
+            "Вы можете посмотреть рекламу, чтобы получить подсказку или пять дополнительных секунд в «Гонке». Между полями Oddot также может показать полноэкранную рекламу после короткого предупреждения. При запуске игра начинает загружать объявления, поэтому Yandex Mobile Ads может получать технические сведения о приложении и устройстве, даже если вы не смотрите рекламу. Яндекс может использовать эти данные и доступный рекламный идентификатор для показа рекламы и оценки её эффективности, а также для персонализации, если она разрешена. Подробнее о сборе данных на <a href=\"https://ads.yandex.com/helpcenter/ru/dev/ios/app-privacy-apple\">iOS</a> и <a href=\"https://ads.yandex.com/helpcenter/ru/dev/android/app-privacy-android\">Android</a>."
+          ],
+          [
+            "Доступ AppMetrica и Yandex Mobile Ads к рекламному идентификатору зависит от разрешений на устройстве. На iOS Oddot запрашивает разрешение на отслеживание в начале обычной игры. Рекламный идентификатор iOS (IDFA) доступен только с вашего разрешения. Выбор можно изменить в <a href=\"https://support.apple.com/ru-ru/102420\">настройках iOS</a>. На устройствах с сервисами Google Play можно <a href=\"https://support.google.com/googleplay/android-developer/answer/6048248?hl=ru\">сбросить или удалить рекламный идентификатор Android</a>."
+          ]
+        ]
+      },
+      {
+        "title": "Хранение и удаление данных",
+        "columns": [
+          [
+            "Чтобы удалить локальное сохранение, удалите игру или очистите её данные в настройках Android. Копии могут остаться в iCloud или резервных копиях Android. После переустановки игры прогресс может восстановиться. Управлять облачным хранилищем и резервными копиями можно в настройках устройства."
+          ],
+          [
+            "Удаление Oddot не стирает данные, которые Яндекс уже получил. Порядок их обработки и хранения описан в <a href=\"https://yandex.ru/legal/metrica_termsofuse/ru/\">условиях использования AppMetrica</a> и <a href=\"https://yandex.ru/legal/confidential/ru/\">политике конфиденциальности Яндекса</a>."
+          ]
+        ]
+      },
+      {
+        "title": "Контакты и запросы о данных",
+        "columns": [
+          [
+            "Мы используем ваш адрес электронной почты и содержание письма, чтобы рассмотреть обращение и ответить вам."
+          ],
+          [
+            "Если у вас есть вопросы о конфиденциальности или вы хотите получить доступ к своим данным, исправить или удалить их, <a href=\"mailto:whateveritsnamed@yandex.ru?subject=Oddot\">напишите&nbsp;нам</a>."
+          ]
+        ]
+      },
+      {
+        "title": "Изменения политики",
+        "columns": [
+          [
+            "Актуальная версия политики публикуется на этой странице."
+          ]
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,72 @@
+.description {
+  padding-top: var(--inset);
+  color: var(--muted);
+  font-size: 1.25em;
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+
+.description > div:not([hidden]) {
+  display: grid;
+  gap: 1em;
+}
+
+p {
+  margin: 0;
+}
+
+.policy-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75em;
+  margin-top: 1.65em;
+  padding-block: 1.5rem;
+  border-block: 1px solid;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.policy-link h2 {
+  margin: 0;
+  font: 700 min(3.2vw, 3.84rem)/1.12 Merriweather, Georgia, serif;
+  letter-spacing: -0.02em;
+}
+
+.policy-link svg {
+  flex: none;
+  width: 1em;
+  height: 1em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.4;
+}
+
+@media (orientation: landscape) and (min-width: 60rem) {
+  .description > div:not([hidden]) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: 4%;
+    align-items: start;
+  }
+
+  .policy-link {
+    padding-block: 1.27em;
+  }
+
+  .policy-link svg {
+    width: 1.15em;
+    height: 1.15em;
+  }
+}
+
+@media (max-width: 48rem) {
+  .policy-link h2 {
+    font-size: 5.8vw;
+  }
+}
+
+@media (max-width: 23rem) {
+  h1.compact {
+    font-size: clamp(2.25rem, 11.75vw, 2.5rem);
+  }
+}
