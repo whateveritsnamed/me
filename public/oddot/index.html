@@ -184,24 +184,6 @@
       }
     }
 
-    .preview {
-      display: block;
-      width: 100%;
-      margin: 0 0 var(--inset);
-      padding: 0;
-      border: 0;
-      background: none;
-      cursor: pointer;
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    .preview video {
-      display: block;
-      width: 100%;
-      aspect-ratio: auto 3 / 2;
-      pointer-events: none;
-    }
-
     @font-face {
       font-family: Inter;
       font-weight: 100 900;
@@ -251,9 +233,6 @@
     </header>
 
     <section class="description" aria-labelledby="title">
-      <button type="button" class="preview" data-en="Play or pause video" data-ru="Воспроизвести или приостановить видео">
-        <video data-en="oddot-en.mp4" data-ru="oddot-ru.mp4" muted loop playsinline></video>
-      </button>
       <div lang="en" data-lang="en">
         <p>How hard can it be? Connect dots of the same color, make sure the lines don’t cross, and fill the entire board. All done? What about that dot over there?</p>
         <p>Oddot has five ways to make your life a little harder. We’ll limit your moves, give you five seconds per pair, spin the board, hide the dots, or reveal them a few at a time. Pick your favorites. Or turn them all on. Feeling brave, are we?</p>
@@ -318,28 +297,6 @@
   enter(document.querySelector(".header-links"), 0);
   if (description) enter(document.getElementById("title"), 100);
   showLanguage();
-
-  const preview = document.querySelector(".preview");
-  const video = preview.querySelector("video");
-
-  function loadVideo() {
-    const language = document.documentElement.lang;
-    if (preview.lang === language) return;
-    video.autoplay = preview.lang ? !video.paused : motion.matches;
-    preview.lang = language;
-    preview.setAttribute("aria-label", preview.dataset[language]);
-    video.src = video.dataset[language];
-  }
-
-  preview.addEventListener("click", () => {
-    if (!video.paused) return video.pause();
-    video.play().catch(error => {
-      if (error.name !== "AbortError") throw error;
-    });
-  });
-
-  window.addEventListener("hashchange", loadVideo);
-  loadVideo();
   </script>
   <!--
 Copyright 2020 The Inter Project Authors (https://github.com/rsms/inter)

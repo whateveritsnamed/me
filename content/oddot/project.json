@@ -1,7 +1,6 @@
 {
   "name": "Oddot",
   "type": "game",
-  "video": true,
   "summary": "A puzzle game where you connect matching dots to fill the board without crossing any lines.",
   "meta": "Connect matching dots and fill every square in Oddot, an offline puzzle game for iOS and Android with five game modes.",
   "en": {
