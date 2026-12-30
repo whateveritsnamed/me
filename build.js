@@ -40,7 +40,7 @@ function build(args) {
   if (args.some(arg => !["--zip", "--check"].includes(arg))) throw new Error("Usage: node build.js [--zip] [--check]");
   const check = args.includes("--check");
   const files = new Map();
-  for (const [name, html] of renderSite()) files.set(name, Buffer.from(html));
+  for (const [name, data] of renderSite()) files.set(name, Buffer.isBuffer(data) ? data : Buffer.from(data));
   files.set("app-ads.txt", readFileSync(join(__dirname, "content/app-ads.txt")));
   for (const [name, data] of files) {
     const file = join(output, name);

@@ -17,10 +17,11 @@ The build requires Node.js 20 or later and the system `zip` and `unzip` commands
 - [home.json](content/home.json) defines the site URL, introduction, contacts and ordered project IDs. Each ID is also the project directory name and URL path.
 - [labels.json](content/labels.json) contains shared interface labels.
 - Each `project.json` supplies the name, summary and type. An `app` gets a card only. A `game` also has a meta description, localized titles and description paragraphs. Set `compactTitle` to `true` for a long title on narrow screens.
+- To show a looping video below a game title, set `video` to `true` in `project.json` and place `<project-id>-en.mp4` and `<project-id>-ru.mp4` beside it. The page loads the selected language and starts playback unless the visitor prefers reduced motion. Click or tap the video to pause or resume it.
 - Each game’s `privacy.json` contains a meta description and an introduction and sections for each language. Each section has a title and a list of columns. Each column contains one or more paragraphs. The columns stack on small screens. Paragraphs support inline links such as `<a href="https://example.com/">Example</a>` and `mailto:` links.
 - [app-ads.txt](content/app-ads.txt) is copied verbatim to the site root.
 
-To add a project, copy [content/muar/](content/muar/) for an app or [content/oddot/](content/oddot/) for a game. Name the new directory after the project ID using lowercase letters, digits and hyphens. Update the JSON files and add the ID to the `projects` list in `home.json`.
+To add a project, copy [content/muar/](content/muar/) for an app or [content/dont-drink-me/](content/dont-drink-me/) for a game. Name the new directory after the project ID using lowercase letters, digits and hyphens. Update the JSON files and add the ID to the `projects` list in `home.json`.
 
 When retiring a project, remove its old generated files and server directory separately. The builder only writes expected files and never includes unrelated files in the ZIP.
 

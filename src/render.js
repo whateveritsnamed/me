@@ -1,6 +1,8 @@
 const { readFileSync } = require("node:fs");
 const { join } = require("node:path");
 
+const languages = ["en", "ru"];
+
 function read(path) {
   return readFileSync(join(__dirname, path), "utf8").trimEnd();
 }
@@ -88,8 +90,19 @@ function policyContent(locale) {
   return `<p class="intro">${text(locale.intro)}</p>\n${sections}`;
 }
 
-function gamePages(home, project, policy, labels) {
-  for (const language of ["en", "ru"]) {
+function gameVideo(slug, files, labels) {
+  const sources = {};
+  for (const language of languages) {
+    const name = `${slug}-${language}.mp4`;
+    const path = `${slug}/${name}`;
+    files.set(path, readFileSync(join(__dirname, "../content", path)));
+    sources[language] = name;
+  }
+  return template("video", { ...sources, label: text(labels.en.video), ruLabel: text(labels.ru.video) });
+}
+
+function gamePages(home, project, policy, labels, video) {
+  for (const language of languages) {
     if (!project[language] || !policy[language] || !labels[language]) {
       throw new Error(`Missing ${language} content for ${project.name}`);
     }
@@ -99,7 +112,7 @@ function gamePages(home, project, policy, labels) {
   const ruPrivacy = text(labels.ru.privacy);
   const shared = { language: text(labels.en.language), ruLanguage: text(labels.ru.language) };
   const game = template("game", {
-    name, privacy, ruPrivacy, arrow: read("assets/arrow.svg"),
+    name, privacy, ruPrivacy, video, arrow: read("assets/arrow.svg"),
     compact: project.compactTitle ? ' class="compact"' : "",
     header: template("header", {
       ...shared, url: link(home.url), name: text(home.name), otherPage: "",
@@ -125,7 +138,7 @@ function gamePages(home, project, policy, labels) {
 function renderSite() {
   const home = content("home");
   const labels = content("labels");
-  const pages = new Map();
+  const files = new Map();
   const ids = new Set();
   const cards = list(home.projects, slug => {
     if (typeof slug !== "string" || !/^[a-z0-9]+(-[a-z0-9]+)*$/.test(slug) || ids.has(slug)) {
@@ -134,9 +147,10 @@ function renderSite() {
     ids.add(slug);
     const project = content(`${slug}/project`);
     if (project.type === "game") {
-      const result = gamePages(home, project, content(`${slug}/privacy`), labels);
-      pages.set(`${slug}/index.html`, result.game);
-      pages.set(`${slug}/privacy/index.html`, result.policy);
+      const video = project.video ? gameVideo(slug, files, labels) : "";
+      const result = gamePages(home, project, content(`${slug}/privacy`), labels, video);
+      files.set(`${slug}/index.html`, result.game);
+      files.set(`${slug}/privacy/index.html`, result.policy);
     } else if (project.type !== "app") {
       throw new Error(`Unknown project type for ${slug}`);
     }
@@ -147,8 +161,8 @@ function renderSite() {
   });
   const contacts = list(home.contacts, contact => `<a href="${link(contact.url)}">${text(contact.name)}</a>`);
   const body = template("home", { name: text(home.name), intro: text(home.intro), contacts, cards });
-  pages.set("index.html", page("home", text(home.title), home.meta, body));
-  return pages;
+  files.set("index.html", page("home", text(home.title), home.meta, body));
+  return files;
 }
 
 module.exports = { renderSite };
