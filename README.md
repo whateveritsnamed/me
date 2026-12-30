@@ -17,7 +17,8 @@ The build requires Node.js 20 or later and the system `zip` and `unzip` commands
 - [home.json](content/home.json) defines the site URL, introduction, contacts and ordered project IDs. Each ID is also the project directory name and URL path.
 - [labels.json](content/labels.json) contains shared interface labels.
 - Each `project.json` supplies the name, summary and type. An `app` gets a card only. A `game` also has a meta description, localized titles and description paragraphs. Set `compactTitle` to `true` for a long title on narrow screens.
-- To show a looping video below a game title, set `video` to `true` in `project.json` and place `<project-id>-en.mp4` and `<project-id>-ru.mp4` beside it. The page loads the selected language and starts playback unless the visitor prefers reduced motion. Click or tap the video to pause or resume it.
+- To show a looping video below a game title, set `video` to `true` in `project.json` and place `<project-id>-light-en.mp4` and `<project-id>-light-ru.mp4` beside it. The page loads the selected language and starts playback unless the visitor prefers reduced motion. Click or tap the video to pause or resume it.
+- Dark videos are optional. Add `<project-id>-dark-en.mp4` or `<project-id>-dark-ru.mp4` to enable the theme button for that language. Match the light video's dimensions, duration and timing so the two versions stay aligned during the transition. The button changes only the video.
 - Each game’s `privacy.json` contains a meta description and an introduction and sections for each language. Each section has a title and a list of columns. Each column contains one or more paragraphs. The columns stack on small screens. Paragraphs support inline links such as `<a href="https://example.com/">Example</a>` and `mailto:` links.
 - [app-ads.txt](content/app-ads.txt) is copied verbatim to the site root.
 

@@ -119,24 +119,6 @@
       text-wrap: pretty;
     }
 
-    .preview {
-      display: block;
-      width: 100%;
-      margin: 0 0 var(--inset);
-      padding: 0;
-      border: 0;
-      background: none;
-      cursor: pointer;
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    .preview video {
-      display: block;
-      width: 100%;
-      aspect-ratio: auto 3 / 2;
-      pointer-events: none;
-    }
-
     .description > div:not([hidden]) {
       display: grid;
       gap: 1em;
@@ -202,6 +184,95 @@
       }
     }
 
+    .game-video {
+      position: relative;
+      margin: 0 0 var(--inset);
+    }
+
+    .game-video button {
+      padding: 0;
+      border: 0;
+      background: none;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .preview {
+      display: grid;
+      width: 100%;
+    }
+
+    .preview video {
+      grid-area: 1 / 1;
+      width: 100%;
+      min-width: 0;
+      aspect-ratio: auto 3 / 2;
+      pointer-events: none;
+    }
+
+    .preview video + video {
+      clip-path: circle(0% at 96% 6%);
+    }
+
+    .preview.dark video + video {
+      clip-path: circle(140% at 96% 6%);
+    }
+
+    .video-theme {
+      position: absolute;
+      top: clamp(0px, 2.5vw - 12px, 2rem);
+      right: clamp(0px, 2.5vw - 12px, 2rem);
+      width: max(44px, 2em);
+      height: max(44px, 2em);
+      color: #372417;
+      font-size: clamp(1.125rem, 2.3vw, 2.125rem);
+      border-radius: 50%;
+      outline-offset: -3px;
+    }
+
+    .video-theme svg {
+      position: absolute;
+      inset: 0;
+      margin: auto;
+      width: 1em;
+      height: 1em;
+      fill: none;
+      stroke: currentColor;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-width: 1.75;
+    }
+
+    .video-theme[aria-pressed="true"] {
+      color: #fff4df;
+    }
+
+    .video-theme[aria-pressed="false"] .sun,
+    .video-theme[aria-pressed="true"] .moon {
+      opacity: 0;
+      transform: rotate(-45deg) scale(0.5);
+    }
+
+    @media (max-width: 25rem) {
+      .video-theme svg {
+        inset: 0 0 12px 12px;
+      }
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .preview video + video {
+        transition: clip-path 460ms ease-in-out;
+      }
+
+      .video-theme[aria-pressed="false"] {
+        transition: color 80ms 360ms;
+      }
+
+      .video-theme svg {
+        transition: opacity 260ms ease-in-out, transform 260ms ease-in-out;
+      }
+    }
+
     @font-face {
       font-family: Inter;
       font-weight: 100 900;
@@ -251,9 +322,21 @@
     </header>
 
     <section class="description" aria-labelledby="title">
-      <button type="button" class="preview" data-en="Play or pause video" data-ru="Воспроизвести или приостановить видео">
-        <video data-en="oddot-en.mp4" data-ru="oddot-ru.mp4" muted loop playsinline></video>
-      </button>
+      <figure class="game-video">
+        <button type="button" class="preview" data-en="Play or pause video" data-ru="Воспроизвести или приостановить видео">
+          <video data-en="oddot-light-en.mp4" data-ru="oddot-light-ru.mp4" muted loop playsinline></video>
+          <video data-en="oddot-dark-en.mp4" data-ru="oddot-dark-ru.mp4" muted loop playsinline></video>
+        </button>
+        <button type="button" class="video-theme" data-en="Dark video theme" data-ru="Тёмная тема видео" aria-pressed="false" hidden>
+          <svg class="moon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M20.9 13.2A9 9 0 0 1 10.8 3.1a9 9 0 1 0 10.1 10.1Z"/>
+          </svg>
+          <svg class="sun" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="4.25"/>
+            <path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42m0-14.14-1.42 1.42m-11.3 11.3-1.42 1.42"/>
+          </svg>
+        </button>
+      </figure>
       <div lang="en" data-lang="en">
         <p>How hard can it be? Connect dots of the same color, make sure the lines don’t cross, and fill the entire board. All done? What about that dot over there?</p>
         <p>Oddot has five ways to make your life a little harder. We’ll limit your moves, give you five seconds per pair, spin the board, hide the dots, or reveal them a few at a time. Pick your favorites. Or turn them all on. Feeling brave, are we?</p>
@@ -291,18 +374,10 @@
   const content = document.querySelectorAll("[data-lang]");
   const otherPage = document.querySelector("[data-other-page]");
   const description = document.querySelector(".description");
-  const preview = document.querySelector(".preview");
-  const video = preview?.querySelector("video");
   const year = document.getElementById("year");
 
   if (location.protocol === "file:") otherPage.href += "index.html";
   if (year) year.textContent = new Date().getFullYear();
-  if (preview) {
-    preview.addEventListener("click", () => {
-      if (video.paused) video.play();
-      else video.pause();
-    });
-  }
 
   function showLanguage(event) {
     const russian = location.hash === "#ru";
@@ -312,11 +387,6 @@
     document.title = russian ? navigation.dataset.ruTitle : englishTitle;
     for (const element of content) {
       element.hidden = element.dataset.lang !== language;
-    }
-    if (video) {
-      preview.setAttribute("aria-label", preview.dataset[language]);
-      video.autoplay = motion.matches;
-      video.src = video.dataset[language];
     }
     navigation.setAttribute("aria-label", russian ? navigation.dataset.ruLabel : englishLabel);
     for (const link of navigation.querySelectorAll("a")) {
@@ -331,6 +401,108 @@
   enter(document.querySelector(".header-links"), 0);
   if (description) enter(document.getElementById("title"), 100);
   showLanguage();
+
+  const preview = document.querySelector(".preview");
+  const videos = preview.querySelectorAll("video");
+  const [light, dark] = videos;
+  const theme = document.querySelector(".video-theme");
+  let active = light;
+  let pending = null;
+  let resynced = false;
+  let preferDark = false;
+
+  function showTheme() {
+    preview.classList.toggle("dark", active === dark);
+    theme?.setAttribute("aria-pressed", String(active === dark));
+  }
+
+  function loadVideos() {
+    const language = document.documentElement.lang;
+    if (preview.lang === language) return;
+    const autoplay = preview.lang ? !active.paused : motion.matches;
+    preview.lang = language;
+    preview.setAttribute("aria-label", preview.dataset[language]);
+    pending = null;
+    const hasDark = Boolean(dark?.dataset[language]);
+    active = hasDark && preferDark ? dark : light;
+    if (theme) {
+      theme.hidden = !hasDark;
+      theme.setAttribute("aria-label", theme.dataset[language]);
+    }
+    for (const video of videos) {
+      video.pause();
+      video.autoplay = video === active && autoplay;
+      video.hidden = !video.dataset[language];
+      if (video.hidden) {
+        video.removeAttribute("src");
+        video.load();
+      } else {
+        video.src = video.dataset[language];
+      }
+    }
+    showTheme();
+  }
+
+  function playVideo(video) {
+    video.play().catch(error => {
+      if (error.name !== "AbortError") throw error;
+    });
+  }
+
+  function pauseBackground() {
+    for (const video of videos) {
+      if (video !== active && video !== pending) video.pause();
+    }
+  }
+
+  function revealVideo() {
+    if (!pending || pending.seeking || pending.readyState < 2) return;
+    // Correct a slow initial load once, without chasing the clock on slow decoders.
+    if (!resynced && Math.abs(active.currentTime - pending.currentTime) > 0.05) {
+      resynced = true;
+      pending.currentTime = active.currentTime;
+      return;
+    }
+    active = pending;
+    pending = null;
+    showTheme();
+    if (!motion.matches) pauseBackground();
+  }
+
+  function switchTheme() {
+    preferDark = !preferDark;
+    if (pending) {
+      pending.pause();
+      pending = null;
+      return;
+    }
+    pending = preferDark ? dark : light;
+    resynced = false;
+    pending.currentTime = active.currentTime;
+    if (!active.paused) playVideo(pending);
+    revealVideo();
+  }
+
+  preview.addEventListener("click", () => {
+    if (active.paused) {
+      playVideo(active);
+      if (pending) playVideo(pending);
+    } else {
+      for (const video of videos) video.pause();
+    }
+  });
+
+  if (theme) {
+    theme.addEventListener("click", switchTheme);
+    dark.addEventListener("transitionend", pauseBackground);
+    for (const video of videos) {
+      video.addEventListener("canplay", revealVideo);
+      video.addEventListener("seeked", revealVideo);
+    }
+  }
+
+  window.addEventListener("hashchange", loadVideos);
+  loadVideos();
   </script>
   <!--
 Copyright 2020 The Inter Project Authors (https://github.com/rsms/inter)

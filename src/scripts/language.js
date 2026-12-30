@@ -4,18 +4,10 @@ const englishLabel = navigation.getAttribute("aria-label");
 const content = document.querySelectorAll("[data-lang]");
 const otherPage = document.querySelector("[data-other-page]");
 const description = document.querySelector(".description");
-const preview = document.querySelector(".preview");
-const video = preview?.querySelector("video");
 const year = document.getElementById("year");
 
 if (location.protocol === "file:") otherPage.href += "index.html";
 if (year) year.textContent = new Date().getFullYear();
-if (preview) {
-  preview.addEventListener("click", () => {
-    if (video.paused) video.play();
-    else video.pause();
-  });
-}
 
 function showLanguage(event) {
   const russian = location.hash === "#ru";
@@ -25,11 +17,6 @@ function showLanguage(event) {
   document.title = russian ? navigation.dataset.ruTitle : englishTitle;
   for (const element of content) {
     element.hidden = element.dataset.lang !== language;
-  }
-  if (video) {
-    preview.setAttribute("aria-label", preview.dataset[language]);
-    video.autoplay = motion.matches;
-    video.src = video.dataset[language];
   }
   navigation.setAttribute("aria-label", russian ? navigation.dataset.ruLabel : englishLabel);
   for (const link of navigation.querySelectorAll("a")) {
