@@ -1,14 +1,10 @@
 {
   "en": {
     "privacy": "Privacy Policy",
-    "language": "Language",
-    "video": "Play or pause video",
-    "darkVideo": "Dark video theme"
+    "language": "Language"
   },
   "ru": {
     "privacy": "Политика конфиденциальности",
-    "language": "Язык",
-    "video": "Воспроизвести или приостановить видео",
-    "darkVideo": "Тёмная тема видео"
+    "language": "Язык"
   }
 }
