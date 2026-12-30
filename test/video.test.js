@@ -6,75 +6,51 @@ const { runInNewContext } = require("node:vm");
 
 const script = readFileSync(join(__dirname, "../src/scripts/video.js"), "utf8");
 
-function clip() {
-  return Object.assign(new EventTarget(), {
-    dataset: { en: "clip.mp4" }, duration: 18, currentTime: 0, playbackRate: 1, readyState: 4,
+function player(language, reducedMotion = false) {
+  const window = new EventTarget();
+  const documentElement = { lang: language };
+  const sources = [];
+  const video = {
+    dataset: { en: "oddot-en.mp4", ru: "oddot-ru.mp4" },
+    set src(value) {
+      sources.push(value);
+      this.paused = !this.autoplay;
+    },
     async play() { this.paused = false; },
-    pause() { this.paused = true; },
-    getAnimations() { return [{}]; }
-  });
-}
-
-function switchAfterSlowSeek(start) {
-  const light = clip();
-  const dark = clip();
-  const frames = new Set();
-  const theme = Object.assign(new EventTarget(), {
-    dataset: {}, setAttribute(name, value) { this[name] = value; }
-  });
+    pause() { this.paused = true; }
+  };
   const preview = Object.assign(new EventTarget(), {
-    dataset: {}, classList: { toggle() {} }, setAttribute() {}, querySelectorAll: () => [light, dark]
+    dataset: { en: "Play", ru: "Играть" },
+    setAttribute(name, value) { this[name] = value; },
+    querySelector: () => video
   });
   runInNewContext(script, {
-    document: { documentElement: { lang: "en" }, querySelector: name => name === ".preview" ? preview : theme },
-    window: new EventTarget(), motion: { matches: true },
-    requestAnimationFrame(callback) {
-      frames.add(callback);
-      return callback;
-    },
-    cancelAnimationFrame: callback => frames.delete(callback)
+    document: { documentElement, querySelector: () => preview },
+    window, motion: { matches: !reducedMotion }
   });
-  function tick() {
-    for (const video of [light, dark]) {
-      if (!video.paused) video.currentTime = (video.currentTime + video.playbackRate / 60) % video.duration;
-    }
-    for (const callback of [...frames]) {
-      frames.delete(callback);
-      callback();
-    }
+  function select(lang) {
+    documentElement.lang = lang;
+    window.dispatchEvent(new Event("hashchange"));
   }
-  light.play();
-  light.currentTime = start;
-  dark.seeking = true;
-  theme.dispatchEvent(new Event("click"));
-  light.currentTime = (start + 0.12) % light.duration;
-  dark.seeking = false;
-  dark.dispatchEvent(new Event("seeked"));
-  return { light, dark, theme, tick };
+  return { preview, video, sources, select };
 }
 
-test("the incoming theme catches up after a slow seek, including across a loop", () => {
-  for (const start of [1.35, 17.95]) {
-    const { light, dark, theme, tick } = switchAfterSlowSeek(start);
-    assert.equal(theme["aria-pressed"], "false");
-    assert.ok(dark.playbackRate > 1);
-    for (let i = 0; i < 30 && theme["aria-pressed"] === "false"; i++) tick();
-    assert.equal(theme["aria-pressed"], "true");
-    assert.ok(Math.abs(light.currentTime - dark.currentTime) < 1 / 60);
-    light.currentTime += 0.04;
-    for (let i = 0; i < 24; i++) tick();
-    assert.ok(Math.abs(light.currentTime - dark.currentTime) < 1 / 60);
-    dark.dispatchEvent(new Event("transitionend"));
-    assert.ok(light.paused && !dark.paused);
-    assert.equal(dark.playbackRate, 1);
-  }
+test("only the selected language loads and switching languages preserves pause", () => {
+  const { preview, video, sources, select } = player("ru");
+  assert.deepEqual(sources, ["oddot-ru.mp4"]);
+  assert.equal(preview["aria-label"], "Играть");
+  assert.equal(video.paused, false);
+  preview.dispatchEvent(new Event("click"));
+  select("en");
+  select("en");
+  assert.deepEqual(sources, ["oddot-ru.mp4", "oddot-en.mp4"]);
+  assert.equal(preview["aria-label"], "Play");
+  assert.equal(video.paused, true);
 });
 
-test("cancelling a pending switch restores normal playback", () => {
-  const { light, dark, theme, tick } = switchAfterSlowSeek(1.35);
-  theme.dispatchEvent(new Event("click"));
-  tick();
-  assert.equal(theme["aria-pressed"], "false");
-  assert.equal(dark.playbackRate, 1);
-  assert.ok(dark.paused && !light.paused);
+test("reduced motion waits for a click before playing", () => {
+  const { preview, video } = player("en", true);
+  assert.equal(video.paused, true);
+  preview.dispatchEvent(new Event("click"));
+  assert.equal(video.paused, false);
 });

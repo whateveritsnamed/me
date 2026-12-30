@@ -1,4 +1,4 @@
-const { existsSync, readFileSync } = require("node:fs");
+const { readFileSync } = require("node:fs");
 const { join } = require("node:path");
 
 const languages = ["en", "ru"];
@@ -94,27 +94,15 @@ function policyContent(locale) {
   return `<p class="intro">${text(locale.intro)}</p>\n${sections}`;
 }
 
-function videoLayer(slug, theme, files) {
-  const sources = [];
-  for (const language of languages) {
-    const name = `${slug}-${theme}-${language}.mp4`;
-    const path = `${slug}/${name}`;
-    const source = join(__dirname, "../content", path);
-    if (theme === "dark" && !existsSync(source)) continue;
-    files.set(path, readFileSync(source));
-    sources.push(`data-${language}="${name}"`);
-  }
-  return sources.length ? `<video ${sources.join(" ")} muted loop playsinline></video>` : "";
-}
-
 function gameVideo(slug, files, labels) {
-  const light = videoLayer(slug, "light", files);
-  const dark = videoLayer(slug, "dark", files);
-  return template("video", {
-    label: text(labels.en.video), ruLabel: text(labels.ru.video),
-    layers: [light, dark].filter(Boolean).join("\n"),
-    toggle: dark ? template("video-theme", { label: text(labels.en.darkVideo), ruLabel: text(labels.ru.darkVideo) }) : ""
-  });
+  const sources = {};
+  for (const language of languages) {
+    const name = `${slug}-${language}.mp4`;
+    const path = `${slug}/${name}`;
+    files.set(path, readFileSync(join(__dirname, "../content", path)));
+    sources[language] = name;
+  }
+  return template("video", { ...sources, label: text(labels.en.video), ruLabel: text(labels.ru.video) });
 }
 
 function gamePages(home, project, policy, labels, video) {

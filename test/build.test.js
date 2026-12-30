@@ -1,6 +1,6 @@
 const assert = require("node:assert/strict");
 const { execFileSync, spawnSync } = require("node:child_process");
-const { cpSync, existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } = require("node:fs");
+const { cpSync, mkdtempSync, readFileSync, rmSync, writeFileSync } = require("node:fs");
 const { tmpdir } = require("node:os");
 const { join } = require("node:path");
 const test = require("node:test");
@@ -29,12 +29,7 @@ test("a clean build packages only site files at their published paths", t => {
   for (const slug of home.projects) {
     const project = JSON.parse(readFileSync(join(dir, "content", slug, "project.json")));
     if (project.type === "game") expected.push(`${slug}/index.html`, `${slug}/privacy/index.html`);
-    if (!project.video) continue;
-    for (const language of ["en", "ru"]) {
-      expected.push(`${slug}/${slug}-light-${language}.mp4`);
-      const dark = `${slug}/${slug}-dark-${language}.mp4`;
-      if (existsSync(join(dir, "content", dark))) expected.push(dark);
-    }
+    if (project.video) expected.push(`${slug}/${slug}-en.mp4`, `${slug}/${slug}-ru.mp4`);
   }
   assert.deepEqual(names.sort(), expected.sort());
   for (const name of names) {
@@ -51,48 +46,22 @@ test("a clean build packages only site files at their published paths", t => {
   assert.deepEqual(readFileSync(join(dir, "public/app-ads.txt")), readFileSync(join(dir, "content/app-ads.txt")));
 });
 
-test("Oddot has a localized light and dark preview between its title and description", t => {
+test("Oddot has one localized looping video between its title and description", t => {
   const dir = fixture(t);
   const result = build(dir);
   assert.equal(result.status, 0, result.stderr);
   const html = readFileSync(join(dir, "public/oddot/index.html"), "utf8");
   const videos = html.match(/<video\b[^>]*>/g) || [];
-  assert.equal(videos.length, 2);
+  assert.equal(videos.length, 1);
   assert.ok(html.indexOf("</h1>") < html.indexOf(videos[0]));
   assert.ok(html.indexOf(videos[0]) < html.indexOf("<p>"));
-  for (const [index, theme] of ["light", "dark"].entries()) {
-    for (const lang of ["en", "ru"]) assert.ok(videos[index].includes(`data-${lang}="oddot-${theme}-${lang}.mp4"`));
-    assert.doesNotMatch(videos[index], /\bcontrols\b/);
-    for (const attribute of ["loop", "muted", "playsinline"]) assert.ok(videos[index].includes(attribute));
-  }
-  const toggle = html.indexOf('class="video-theme"');
-  assert.ok(toggle > html.indexOf("</h1>") && toggle < html.indexOf('class="preview"'));
+  for (const lang of ["en", "ru"]) assert.ok(videos[0].includes(`data-${lang}="oddot-${lang}.mp4"`));
+  assert.doesNotMatch(videos[0], /\bcontrols\b/);
+  for (const attribute of ["loop", "muted", "playsinline"]) assert.ok(videos[0].includes(attribute));
+  assert.doesNotMatch(html, /video-theme|oddot-(light|dark)-/);
   for (const page of ["dont-drink-me", "oddot/privacy"]) {
     assert.doesNotMatch(readFileSync(join(dir, "public", page, "index.html"), "utf8"), /<video\b/);
   }
-});
-
-test("a game with only light videos needs no theme switch or dark files", t => {
-  const dir = fixture(t);
-  for (const lang of ["en", "ru"]) rmSync(join(dir, "content/oddot", `oddot-dark-${lang}.mp4`));
-  const result = build(dir);
-  assert.equal(result.status, 0, result.stderr);
-  const html = readFileSync(join(dir, "public/oddot/index.html"), "utf8");
-  assert.equal(html.match(/<video\b/g).length, 1);
-  assert.doesNotMatch(html, /oddot-dark-|<button [^>]*class="video-theme"/);
-  assert.equal(build(dir, "--check").status, 0);
-});
-
-test("dark videos are optional for each language independently", t => {
-  const dir = fixture(t);
-  rmSync(join(dir, "content/oddot/oddot-dark-ru.mp4"));
-  const result = build(dir);
-  assert.equal(result.status, 0, result.stderr);
-  const html = readFileSync(join(dir, "public/oddot/index.html"), "utf8");
-  assert.match(html, /data-en="oddot-dark-en.mp4"/);
-  assert.match(html, /<button [^>]*class="video-theme"/);
-  assert.doesNotMatch(html, /oddot-dark-ru.mp4/);
-  assert.ok(!existsSync(join(dir, "public/oddot/oddot-dark-ru.mp4")));
 });
 
 test("check detects stale output without writing and a rebuild keeps the ZIP in sync", t => {
