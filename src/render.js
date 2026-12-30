@@ -1,4 +1,4 @@
-const { readFileSync } = require("node:fs");
+const { existsSync, readFileSync } = require("node:fs");
 const { join } = require("node:path");
 
 const languages = ["en", "ru"];
@@ -63,21 +63,25 @@ function font(name, weight, file, cyrillic = false) {
 }`;
 }
 
-function styles(type) {
+function styles(type, hasVideo) {
   const home = type === "home";
   const rules = [read("styles/base.css")];
   if (!home) rules.push(read("styles/header.css"));
-  rules.push(read(`styles/${type}.css`), font("Inter", "100 900", "inter"));
+  rules.push(read(`styles/${type}.css`));
+  if (hasVideo) rules.push(read("styles/video.css"));
+  rules.push(font("Inter", "100 900", "inter"));
   if (!home) rules.push(font("Inter", "100 900", "inter-cyrillic", true));
   rules.push(font("Merriweather", "700", home ? "merriweather-home" : "merriweather"));
   if (!home) rules.push(font("Merriweather", "700", "merriweather-cyrillic", true));
   return rules.join("\n\n");
 }
 
-function page(type, title, meta, body) {
-  const script = type === "home" ? "" : `<script>\n${read("scripts/animation.js")}\n\n${read("scripts/language.js")}\n</script>`;
+function page(type, title, meta, body, hasVideo = false) {
+  const scripts = type === "home" ? [] : ["animation", "language"];
+  if (hasVideo) scripts.push("video");
+  const script = scripts.length ? `<script>\n${scripts.map(name => read(`scripts/${name}.js`)).join("\n\n")}\n</script>` : "";
   return template("base", {
-    title, meta: text(meta), body, script, styles: styles(type),
+    title, meta: text(meta), body, script, styles: styles(type, hasVideo),
     favicon: asset("favicon.png"), license: read("assets/fonts/OFL.txt")
   }) + "\n";
 }
@@ -90,15 +94,27 @@ function policyContent(locale) {
   return `<p class="intro">${text(locale.intro)}</p>\n${sections}`;
 }
 
-function gameVideo(slug, files, labels) {
-  const sources = {};
+function videoLayer(slug, theme, files) {
+  const sources = [];
   for (const language of languages) {
-    const name = `${slug}-${language}.mp4`;
+    const name = `${slug}-${theme}-${language}.mp4`;
     const path = `${slug}/${name}`;
-    files.set(path, readFileSync(join(__dirname, "../content", path)));
-    sources[language] = name;
+    const source = join(__dirname, "../content", path);
+    if (theme === "dark" && !existsSync(source)) continue;
+    files.set(path, readFileSync(source));
+    sources.push(`data-${language}="${name}"`);
   }
-  return template("video", { ...sources, label: text(labels.en.video), ruLabel: text(labels.ru.video) });
+  return sources.length ? `<video ${sources.join(" ")} muted loop playsinline></video>` : "";
+}
+
+function gameVideo(slug, files, labels) {
+  const light = videoLayer(slug, "light", files);
+  const dark = videoLayer(slug, "dark", files);
+  return template("video", {
+    label: text(labels.en.video), ruLabel: text(labels.ru.video),
+    layers: [light, dark].filter(Boolean).join("\n"),
+    toggle: dark ? template("video-theme", { label: text(labels.en.darkVideo), ruLabel: text(labels.ru.darkVideo) }) : ""
+  });
 }
 
 function gamePages(home, project, policy, labels, video) {
@@ -130,7 +146,7 @@ function gamePages(home, project, policy, labels, video) {
     ru: policyContent(policy.ru)
   });
   return {
-    game: page("game", `${name} — ${text(project.en.title)}`, project.meta, game),
+    game: page("game", `${name} — ${text(project.en.title)}`, project.meta, game, Boolean(video)),
     policy: page("privacy", `${name} — ${privacy}`, policy.meta, policyBody)
   };
 }

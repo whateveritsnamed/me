@@ -1,0 +1,88 @@
+.game-video {
+  position: relative;
+  margin: 0 0 var(--inset);
+}
+
+.game-video button {
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.preview {
+  display: grid;
+  width: 100%;
+}
+
+.preview video {
+  grid-area: 1 / 1;
+  width: 100%;
+  min-width: 0;
+  aspect-ratio: auto 3 / 2;
+  pointer-events: none;
+}
+
+.preview video + video {
+  clip-path: circle(0% at 96% 6%);
+}
+
+.preview.dark video + video {
+  clip-path: circle(140% at 96% 6%);
+}
+
+.video-theme {
+  position: absolute;
+  top: clamp(0px, 2.5vw - 12px, 2rem);
+  right: clamp(0px, 2.5vw - 12px, 2rem);
+  width: max(44px, 2em);
+  height: max(44px, 2em);
+  color: #372417;
+  font-size: clamp(1.125rem, 2.3vw, 2.125rem);
+  border-radius: 50%;
+  outline-offset: -3px;
+}
+
+.video-theme svg {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 1em;
+  height: 1em;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.75;
+}
+
+.video-theme[aria-pressed="true"] {
+  color: #fff4df;
+}
+
+.video-theme[aria-pressed="false"] .sun,
+.video-theme[aria-pressed="true"] .moon {
+  opacity: 0;
+  transform: rotate(-45deg) scale(0.5);
+}
+
+@media (max-width: 25rem) {
+  .video-theme svg {
+    inset: 0 0 12px 12px;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .preview video + video {
+    transition: clip-path 460ms ease-in-out;
+  }
+
+  .video-theme[aria-pressed="false"] {
+    transition: color 80ms 360ms;
+  }
+
+  .video-theme svg {
+    transition: opacity 260ms ease-in-out, transform 260ms ease-in-out;
+  }
+}
