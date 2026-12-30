@@ -65,7 +65,8 @@ test("Oddot has a localized light and dark preview between its title and descrip
     assert.doesNotMatch(videos[index], /\bcontrols\b/);
     for (const attribute of ["loop", "muted", "playsinline"]) assert.ok(videos[index].includes(attribute));
   }
-  assert.match(html, /<button [^>]*class="video-theme"/);
+  const toggle = html.indexOf('class="video-theme"');
+  assert.ok(toggle > html.indexOf("</h1>") && toggle < html.indexOf('class="preview"'));
   for (const page of ["dont-drink-me", "oddot/privacy"]) {
     assert.doesNotMatch(readFileSync(join(dir, "public", page, "index.html"), "utf8"), /<video\b/);
   }
