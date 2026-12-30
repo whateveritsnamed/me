@@ -29,11 +29,13 @@ test("a clean build packages only site files at their published paths", t => {
   for (const slug of home.projects) {
     const project = JSON.parse(readFileSync(join(dir, "content", slug, "project.json")));
     if (project.type === "game") expected.push(`${slug}/index.html`, `${slug}/privacy/index.html`);
+    if (project.video) expected.push(`${slug}/${slug}-en.mp4`, `${slug}/${slug}-ru.mp4`);
   }
   assert.deepEqual(names.sort(), expected.sort());
   for (const name of names) {
     const file = readFileSync(join(dir, "public", name));
-    assert.deepEqual(execFileSync("unzip", ["-p", archive, name]), file);
+    assert.deepEqual(execFileSync("unzip", ["-p", archive, name], { maxBuffer: file.length }), file);
+    if (name.endsWith(".mp4")) assert.deepEqual(file, readFileSync(join(dir, "content", name)));
     if (name.endsWith(".html")) {
       assert.match(file.toString(), /data:font\/woff2;base64,/);
       assert.match(file.toString(), /SIL OPEN FONT LICENSE/);
@@ -42,6 +44,24 @@ test("a clean build packages only site files at their published paths", t => {
     }
   }
   assert.deepEqual(readFileSync(join(dir, "public/app-ads.txt")), readFileSync(join(dir, "content/app-ads.txt")));
+});
+
+test("Oddot shows one localized looping video between its title and description", t => {
+  const dir = fixture(t);
+  const result = build(dir);
+  assert.equal(result.status, 0, result.stderr);
+  const html = readFileSync(join(dir, "public/oddot/index.html"), "utf8");
+  const videos = html.match(/<video\b[^>]*>/g) || [];
+  assert.equal(videos.length, 1);
+  assert.ok(html.indexOf("</h1>") < html.indexOf(videos[0]));
+  assert.ok(html.indexOf(videos[0]) < html.indexOf("<p>"));
+  assert.match(videos[0], /data-en="oddot-en.mp4"/);
+  assert.match(videos[0], /data-ru="oddot-ru.mp4"/);
+  assert.doesNotMatch(videos[0], /\bcontrols\b/);
+  for (const attribute of ["loop", "muted", "playsinline"]) assert.ok(videos[0].includes(attribute));
+  for (const page of ["dont-drink-me", "oddot/privacy"]) {
+    assert.doesNotMatch(readFileSync(join(dir, "public", page, "index.html"), "utf8"), /<video\b/);
+  }
 });
 
 test("check detects stale output without writing and a rebuild keeps the ZIP in sync", t => {

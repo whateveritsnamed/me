@@ -119,6 +119,24 @@
       text-wrap: pretty;
     }
 
+    .preview {
+      display: block;
+      width: 100%;
+      margin: 0 0 var(--inset);
+      padding: 0;
+      border: 0;
+      background: none;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .preview video {
+      display: block;
+      width: 100%;
+      aspect-ratio: auto 3 / 2;
+      pointer-events: none;
+    }
+
     .description > div:not([hidden]) {
       display: grid;
       gap: 1em;
@@ -233,6 +251,7 @@
     </header>
 
     <section class="description" aria-labelledby="title">
+
       <div lang="en" data-lang="en">
         <p>In Don't drink me!, you’re the bottle. Everyone at the table is reaching for you. Funny how nobody asked what you wanted. Slide across the table and dodge the guests. If someone grabs you, break free before they take a sip.</p>
         <p>The longer you last, the more guests show up and the faster they reach. A gust can push you toward the edge, the table can jolt under you, and the cat can hop up and bump you right off. As far as the cat’s concerned, you were in the way.</p>
@@ -270,10 +289,18 @@
   const content = document.querySelectorAll("[data-lang]");
   const otherPage = document.querySelector("[data-other-page]");
   const description = document.querySelector(".description");
+  const preview = document.querySelector(".preview");
+  const video = preview?.querySelector("video");
   const year = document.getElementById("year");
 
   if (location.protocol === "file:") otherPage.href += "index.html";
   if (year) year.textContent = new Date().getFullYear();
+  if (preview) {
+    preview.addEventListener("click", () => {
+      if (video.paused) video.play();
+      else video.pause();
+    });
+  }
 
   function showLanguage(event) {
     const russian = location.hash === "#ru";
@@ -283,6 +310,11 @@
     document.title = russian ? navigation.dataset.ruTitle : englishTitle;
     for (const element of content) {
       element.hidden = element.dataset.lang !== language;
+    }
+    if (video) {
+      preview.setAttribute("aria-label", preview.dataset[language]);
+      video.autoplay = motion.matches;
+      video.src = video.dataset[language];
     }
     navigation.setAttribute("aria-label", russian ? navigation.dataset.ruLabel : englishLabel);
     for (const link of navigation.querySelectorAll("a")) {

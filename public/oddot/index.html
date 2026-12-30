@@ -119,6 +119,24 @@
       text-wrap: pretty;
     }
 
+    .preview {
+      display: block;
+      width: 100%;
+      margin: 0 0 var(--inset);
+      padding: 0;
+      border: 0;
+      background: none;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .preview video {
+      display: block;
+      width: 100%;
+      aspect-ratio: auto 3 / 2;
+      pointer-events: none;
+    }
+
     .description > div:not([hidden]) {
       display: grid;
       gap: 1em;
@@ -233,6 +251,9 @@
     </header>
 
     <section class="description" aria-labelledby="title">
+      <button type="button" class="preview" data-en="Play or pause video" data-ru="Воспроизвести или приостановить видео">
+        <video data-en="oddot-en.mp4" data-ru="oddot-ru.mp4" muted loop playsinline></video>
+      </button>
       <div lang="en" data-lang="en">
         <p>How hard can it be? Connect dots of the same color, make sure the lines don’t cross, and fill the entire board. All done? What about that dot over there?</p>
         <p>Oddot has five ways to make your life a little harder. We’ll limit your moves, give you five seconds per pair, spin the board, hide the dots, or reveal them a few at a time. Pick your favorites. Or turn them all on. Feeling brave, are we?</p>
@@ -270,10 +291,18 @@
   const content = document.querySelectorAll("[data-lang]");
   const otherPage = document.querySelector("[data-other-page]");
   const description = document.querySelector(".description");
+  const preview = document.querySelector(".preview");
+  const video = preview?.querySelector("video");
   const year = document.getElementById("year");
 
   if (location.protocol === "file:") otherPage.href += "index.html";
   if (year) year.textContent = new Date().getFullYear();
+  if (preview) {
+    preview.addEventListener("click", () => {
+      if (video.paused) video.play();
+      else video.pause();
+    });
+  }
 
   function showLanguage(event) {
     const russian = location.hash === "#ru";
@@ -283,6 +312,11 @@
     document.title = russian ? navigation.dataset.ruTitle : englishTitle;
     for (const element of content) {
       element.hidden = element.dataset.lang !== language;
+    }
+    if (video) {
+      preview.setAttribute("aria-label", preview.dataset[language]);
+      video.autoplay = motion.matches;
+      video.src = video.dataset[language];
     }
     navigation.setAttribute("aria-label", russian ? navigation.dataset.ruLabel : englishLabel);
     for (const link of navigation.querySelectorAll("a")) {

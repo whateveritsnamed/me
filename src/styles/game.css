@@ -6,6 +6,24 @@
   text-wrap: pretty;
 }
 
+.preview {
+  display: block;
+  width: 100%;
+  margin: 0 0 var(--inset);
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.preview video {
+  display: block;
+  width: 100%;
+  aspect-ratio: auto 3 / 2;
+  pointer-events: none;
+}
+
 .description > div:not([hidden]) {
   display: grid;
   gap: 1em;
